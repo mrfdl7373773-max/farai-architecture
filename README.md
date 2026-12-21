@@ -2,15 +2,6 @@
 
 A modular, tokenizer-agnostic, multimodal and reasoning Sparse-MoE Transformer in pure PyTorch. Built to train from a free Colab T4 up to multi-GPU FSDP2 clusters.
 
-[[https://img.shields.io/badge/CI-GitHub%20Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white]](https://github.com/mrfdl7373773-max/farai-architecture/actions)
-[https://img.shields.io/badge/Version-v1.0.0-6E40C9?style=flat-square]
-[https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white]
-[https://img.shields.io/badge/PyTorch-2.5%2B-EE4C2C?style=flat-square&logo=pytorch&logoColor=white]
-[https://img.shields.io/badge/Tests-29%20passed-2ea44f?style=flat-square]
-[[https://img.shields.io/badge/License-Apache%202.0-0969DA?style=flat-square]](LICENSE)
-
-[English](#english) | [Bahasa Indonesia](#bahasa-indonesia) | [Install](#install) | [Quick start](#quick-start) | [Benchmarks](#benchmarks) | [Layout](#project-layout)
-
 ---
 
 ## English
