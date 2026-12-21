@@ -1,0 +1,39 @@
+# Python & packaging
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Model artifacts & datasets
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.npy
+*.parquet
+*.jsonl
+*.jsonl.gz
+checkpoints/
+outputs/
+exported_hf/
+
+# Experiment trackers
+wandb/
+runs/
+tb_logs/
+*.tfevents*
+
+# Editors & OS
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
