@@ -9,7 +9,7 @@ A modular, tokenizer-agnostic, multimodal and reasoning Sparse-MoE Transformer i
 
 [License: Apache 2.0](https://www.google.com/search?q=LICENSE)
 
-[English](#english) 路 [Bahasa Indonesia](#bahasa-indonesia) 路 [Install](#install) 路 [Quick start](#quick-start) 路 [Benchmarks](#benchmarks) 路 [Layout](#project-layout)
+[English](#english) | [Bahasa Indonesia](#bahasa-indonesia) | [Install](#install) | [Quick start](#quick-start) | [Benchmarks](#benchmarks) | [Layout](#project-layout)
 
 ---
 
@@ -35,7 +35,7 @@ pip install -e ".[all]"   # safetensors, transformers, pyarrow, tensorboard, wan
 - **Unified 3D M-RoPE, p-RoPE, and YaRN.** One rotary module handles 1D text, dynamic aspect-ratio images, video frames, and audio (collapsing identically to 1D RoPE for text), with a 25% rotated / 75% NoPE tail on global layers and NTK-by-parts YaRN scaling.
 - **Block-level AttnRes.** Scale-consistent depth-wise learned attention over block representations (`embed_norm` and sandwich RMSNorm powered by fused `F.rms_norm`).
 - **Fused-3D Sparse MoE.** Experts stored in two contiguous 3D tensors (`w_gate_up`, `w_down`) with auto `torch._grouped_mm` on CUDA, DeepSeek-V3 auxiliary-loss-free dynamic bias balancing (`all_reduce`-synced across ranks), normalized top-1 Switch aux loss (`== 1.0` at uniform), and Router Z-Loss.
-- **Native multimodal stems.** Zero-dependency `DynamicVisionStem` (16脳16 patch + 2脳2 spatial merger, intra-image bidirectional attention, video temporal pooling) and differentiable `NativeAudioStem` (Log-Mel spectrogram + Conv1D), spliced per sample with 3D `(t, h, w)` coordinates.
+- **Native multimodal stems.** Zero-dependency `DynamicVisionStem` (16x16 patch + 2x2 spatial merger, intra-image bidirectional attention, video temporal pooling) and differentiable `NativeAudioStem` (Log-Mel spectrogram + Conv1D), spliced per sample with 3D `(t, h, w)` coordinates.
 - **Speculative decoding and reasoning.** Multi-step unrolled MTP drafter (`TrainedClusteredVocabHead` and `cluster_routing_loss`) for exact greedy and stochastic decoding with `HybridKVCache.crop()`, `<|think_start|> ... <|think_end|>` control tokens, `ThinkingBudgetController` (`off` / `low` / `medium` / `high`), value and confidence heads, and a batched GRPO / Dr. GRPO / DAPO trainer.
 - **Tokenizer-agnostic.** Bring Hugging Face `AutoTokenizer`, `tiktoken`, SentencePiece, a custom callable, or the built-in zero-dep `ByteLevelFallbackTokenizer` with `bind_special_tokens(tok, cfg)`.
 - **Production stack included.** Sequence packing with block-diagonal `document_ids` isolation, DDP and FSDP2/FSDP1, `torch.compile`, `StaticHybridKVCache`, WSD/Cosine/Linear/Constant LR schedules, `ModelEMA`, rotating checkpoints, TensorBoard/WandB/JSONL loggers, and `lm-evaluation-harness` integration.
@@ -130,11 +130,11 @@ Exact parameter counts verified via `python scripts/benchmark.py`:
 
 ### Benchmarks
 
-- **Fused-3D Sparse MoE** (128 experts, top-8, dim=512, CPU 4-thread): decode 1 tok `2.66 ms` 路 prefill 512 tok `73.97 ms` (auto uses `torch._grouped_mm` on CUDA `bf16`/`fp16`).
-- **Bounded 5:1 Hybrid KV Cache** (window=32, 160 tok): **1.62脳** smaller in FP32, **4.05脳** smaller with INT8 global KV (`158.6 KB` vs `642.8 KB`).
-- **Sequence packing** (First-Fit + `document_ids`): token utilization jumps from **21.2% 鈫� 96.2%** (**4.55脳** fewer forward slots) with `< 1e-4` cross-document leakage.
-- **Zero-dep quantization** (`tiny` FP32 鈫� INT8 / INT4): **2.16脳** smaller in INT8 (`mean |螖logit| = 0.0082`, 100% top-1 agreement) and **2.62脳** smaller in INT4 (`mean |螖logit| = 0.0713`, 100% top-1 agreement).
-- **Verification** (Colab T4, Python 3.13): **29 / 29 pytest passing** (17 core invariants + 12 production tests incl. 2-process DDP) and **9 / 9** `scripts/demo_end_to_end.py` stages (`safetensors` round-trip `max |螖logit| = 0.00e+00`, speculative decode `exact_match = True`).
+- **Fused-3D Sparse MoE** (128 experts, top-8, dim=512, CPU 4-thread): decode 1 tok `2.66 ms` | prefill 512 tok `73.97 ms` (auto uses `torch._grouped_mm` on CUDA `bf16`/`fp16`).
+- **Bounded 5:1 Hybrid KV Cache** (window=32, 160 tok): **1.62x** smaller in FP32, **4.05x** smaller with INT8 global KV (`158.6 KB` vs `642.8 KB`).
+- **Sequence packing** (First-Fit + `document_ids`): token utilization jumps from **21.2% -> 96.2%** (**4.55x** fewer forward slots) with `< 1e-4` cross-document leakage.
+- **Zero-dep quantization** (`tiny` FP32 -> INT8 / INT4): **2.16x** smaller in INT8 (`mean |delta logit| = 0.0082`, 100% top-1 agreement) and **2.62x** smaller in INT4 (`mean |delta logit| = 0.0713`, 100% top-1 agreement).
+- **Verification** (Colab T4, Python 3.13): **29 / 29 pytest passing** (17 core invariants + 12 production tests incl. 2-process DDP) and **9 / 9** `scripts/demo_end_to_end.py` stages (`safetensors` round-trip `max |delta logit| = 0.00e+00`, speculative decode `exact_match = True`).
 
 ### Production modules
 
@@ -201,7 +201,7 @@ pip install -e ".[all]"   # safetensors, transformers, pyarrow, tensorboard, wan
 - **Unified 3D M-RoPE, p-RoPE, dan YaRN.** Satu modul rotasi menangani teks 1D, gambar dengan rasio dinamis, frame video, dan audio (identik dengan 1D RoPE untuk teks), dengan porsi 25% rotated / 75% NoPE pada layer global dan penskalaan konteks YaRN.
 - **Block-level AttnRes.** Attention terpelajar antar-blok dengan `embed_norm` dan sandwich RMSNorm berbasis `F.rms_norm`.
 - **Fused-3D Sparse MoE.** Expert disimpan dalam dua tensor 3D (`w_gate_up`, `w_down`) dengan `torch._grouped_mm` otomatis di CUDA, penyeimbangan bias dinamis ala DeepSeek-V3 tanpa auxiliary loss (tersinkron `all_reduce`), Switch aux loss ter-normalisasi, dan Router Z-Loss.
-- **Multimodal bawaan.** `DynamicVisionStem` (patch 16脳16 + merger spasial 2脳2, temporal pooling video) dan `NativeAudioStem` (Log-Mel + Conv1D) yang disisipkan per sampel dengan koordinat 3D `(t, h, w)`.
+- **Multimodal bawaan.** `DynamicVisionStem` (patch 16x16 + merger spasial 2x2, temporal pooling video) dan `NativeAudioStem` (Log-Mel + Conv1D) yang disisipkan per sampel dengan koordinat 3D `(t, h, w)`.
 - **Speculative decoding dan reasoning.** Multi-step MTP drafter untuk speculative decoding eksak dengan `HybridKVCache.crop()`, token `<|think_start|> ... <|think_end|>`, `ThinkingBudgetController` (`off` / `low` / `medium` / `high`), value/confidence heads, dan trainer GRPO / Dr. GRPO / DAPO.
 - **Bebas tokenizer.** Pakai Hugging Face `AutoTokenizer`, `tiktoken`, SentencePiece, callable custom, atau `ByteLevelFallbackTokenizer` bawaan lewat `bind_special_tokens(tok, cfg)`.
 - **Siap produksi.** Sequence packing dengan isolasi `document_ids`, DDP dan FSDP2/FSDP1, `torch.compile`, `StaticHybridKVCache`, jadwal LR WSD/Cosine, `ModelEMA`, checkpoint berputar, serta logger TensorBoard/WandB/JSONL.
@@ -256,7 +256,7 @@ Contoh cepat di Google Colab T4:
 | `tiny` | 6.2M | 2.1M | 12 MB | 95 MB | Unit test, CI, eksperimen cepat di CPU / Colab T4 |
 | `small` | 21.6M | 6.6M | 41 MB | 330 MB | Ablasi & eksperimen LLM kecil di GPU tunggal |
 | `base_3b` | 3.42B | 678.4M | 6.4 GB | 51.0 GB | Pretraining skala menengah (multi-GPU / FSDP2) |
-| `farai_32b_a4b` | 32.61B | 3.96B | 60.7 GB | 485.9 GB | Model Sparse-MoE menengah-besar (~8脳 sparsity) |
+| `farai_32b_a4b` | 32.61B | 3.96B | 60.7 GB | 485.9 GB | Model Sparse-MoE menengah-besar (~8x sparsity) |
 | `farai_120b_a12b` | 121.31B | 11.41B | 226.0 GB | 1807.6 GB | Skala frontier cluster multi-node |
 
 ### Menjalankan test dan benchmark
@@ -268,7 +268,7 @@ python scripts/benchmark.py
 python scripts/demo_end_to_end.py
 ```
 
-**29 / 29 pytest lulus** di Colab T4 (termasuk DDP 2-proses asli) dan **9 / 9 tahap** `scripts/demo_end_to_end.py` lulus (`safetensors round-trip max |螖logit| = 0.00e+00`, kompresi INT8 **2.16脳**).
+**29 / 29 pytest lulus** di Colab T4 (termasuk DDP 2-proses asli) dan **9 / 9 tahap** `scripts/demo_end_to_end.py` lulus (`safetensors round-trip max |delta logit| = 0.00e+00`, kompresi INT8 **2.16x**).
 
 ### Lisensi
 
@@ -276,4 +276,4 @@ python scripts/demo_end_to_end.py
 
 ---
 
-Made by Farrel 路 Dibuat oleh Farrel
+Made by Farrel | Dibuat oleh Farrel
