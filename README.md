@@ -2,12 +2,12 @@
 
 A modular, tokenizer-agnostic, multimodal and reasoning Sparse-MoE Transformer in pure PyTorch. Built to train from a free Colab T4 up to multi-GPU FSDP2 clusters.
 
-[](https://github.com/mrfdl7373773-max/farai-architecture/actions)
-
-
-
-
-[License: Apache 2.0](https://www.google.com/search?q=LICENSE)
+[[https://img.shields.io/badge/CI-GitHub%20Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white]](https://github.com/mrfdl7373773-max/farai-architecture/actions)
+[https://img.shields.io/badge/Version-v1.0.0-6E40C9?style=flat-square]
+[https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white]
+[https://img.shields.io/badge/PyTorch-2.5%2B-EE4C2C?style=flat-square&logo=pytorch&logoColor=white]
+[https://img.shields.io/badge/Tests-29%20passed-2ea44f?style=flat-square]
+[[https://img.shields.io/badge/License-Apache%202.0-0969DA?style=flat-square]](LICENSE)
 
 [English](#english) | [Bahasa Indonesia](#bahasa-indonesia) | [Install](#install) | [Quick start](#quick-start) | [Benchmarks](#benchmarks) | [Layout](#project-layout)
 
@@ -20,7 +20,7 @@ Farai (`FaraiForCausalLM`, `v1.0.0`) is an open-source LLM architecture and trai
 ### Install
 
 ```bash
-git clone https://github.com/mrfdl7373773-max/farai-architecture.git
+git clone [https://github.com/mrfdl7373773-max/farai-architecture.git](https://github.com/mrfdl7373773-max/farai-architecture.git)
 cd farai-architecture
 
 pip install -e .          # minimal core: torch + numpy only
@@ -54,16 +54,17 @@ bind_special_tokens(tok, cfg)
 model = FaraiForCausalLM(cfg)
 ```
 
-End-to-end CLI pipeline:
+End-to-end CLI pipeline (prepare or upload your own `data/corpus.jsonl` first; `prepare_data.py` accepts `.txt`, `.jsonl`, `.jsonl.gz`, and `.parquet`):
 
 ```bash
-# 1. Tokenize JSONL / JSONL.GZ / Parquet / plain text into zero-copy .bin shards
+# 1. Tokenize your corpus into zero-copy .bin shards
 python scripts/prepare_data.py \
     --input data/corpus.jsonl \
     --output-dir data/shards \
     --tokenizer byte
 
 # 2a. Colab T4 float16 (auto GradScaler) + LoRA + 3D MoE Expert LoRA
+#     Saves adapter weights to runs/t4_lora/lora_adapter
 python scripts/train.py \
     --preset tiny \
     --train-data data/shards/train.bin \
@@ -175,7 +176,7 @@ tests/          test_farai.py (17) and test_farai_production.py (12)
 
 ### License
 
-[Apache 2.0](https://www.google.com/search?q=LICENSE). See [CONTRIBUTING.md](CONTRIBUTING.md) to contribute.
+[Apache 2.0](LICENSE). See [CONTRIBUTING.md](CONTRIBUTING.md) to contribute.
 
 ---
 
@@ -186,7 +187,7 @@ Farai (`FaraiForCausalLM`, `v1.0.0`) adalah arsitektur dan stack training LLM op
 ### Pemasangan
 
 ```bash
-git clone https://github.com/mrfdl7373773-max/farai-architecture.git
+git clone [https://github.com/mrfdl7373773-max/farai-architecture.git](https://github.com/mrfdl7373773-max/farai-architecture.git)
 cd farai-architecture
 
 pip install -e .          # inti minimal: torch + numpy
@@ -209,10 +210,10 @@ pip install -e ".[all]"   # safetensors, transformers, pyarrow, tensorboard, wan
 
 ### Mulai cepat
 
-Contoh cepat di Google Colab T4:
+Contoh cepat di Google Colab T4. Siapkan atau unggah file `data/corpus.jsonl` terlebih dulu sebelum menjalankan `prepare_data.py` (`prepare_data.py` menerima `.txt`, `.jsonl`, `.jsonl.gz`, maupun `.parquet`; kalau memotong proses langsung ke `train.py`, gunakan `.bin`/`.npy` atau `.jsonl`/`.parquet`).
 
 ```python
-!git clone https://github.com/mrfdl7373773-max/farai-architecture.git
+!git clone [https://github.com/mrfdl7373773-max/farai-architecture.git](https://github.com/mrfdl7373773-max/farai-architecture.git)
 %cd farai-architecture
 !pip install -q -e ".[safetensors,data]"
 
@@ -272,7 +273,7 @@ python scripts/demo_end_to_end.py
 
 ### Lisensi
 
-[Apache 2.0](https://www.google.com/search?q=LICENSE). Lihat [CONTRIBUTING.md](CONTRIBUTING.md) untuk panduan kontribusi.
+[Apache 2.0](LICENSE). Lihat [CONTRIBUTING.md](CONTRIBUTING.md) untuk panduan kontribusi.
 
 ---
 
