@@ -11,9 +11,11 @@ Thank you for your interest in contributing to **Farai** (`FaraiForCausalLM`)!
 
 ## Development Setup
 
+Fork the repository on GitHub first, then clone your fork:
+
 ```bash
-git clone https://github.com/<your-username>/farai.git
-cd farai
+git clone [https://github.com/](https://github.com/)<your-username>/farai-architecture.git
+cd farai-architecture
 pip install -e ".[all,dev]"
 ```
 
@@ -30,7 +32,7 @@ python scripts/benchmark.py
 
 ## Submitting a Pull Request
 
-1. Fork the repository and create a feature branch (`git checkout -b feat/my-feature`).
+1. Create a feature branch from your fork (`git checkout -b feat/my-feature`).
 2. Write clear, focused tests covering new functionality and edge cases.
 3. Run `pytest` and `ruff check farai tests scripts`.
 4. Open a Pull Request describing the motivation, design, and verification results.
